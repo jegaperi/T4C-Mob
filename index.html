@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>T4C2027 — Trek4Ceylon</title>
+<meta name="description" content="Hope Builds Lives — T4C2027, a 550km charity cycling challenge across Sri Lanka for St Luke's Methodist Hospital.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#A32638">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="T4Ceylon">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --red:#A32638; --red-dark:#7E1E2C; --gold:#D4A017;
+    --text:#2B2B2B; --grey:#F5F5F3; --border:#E2E2E2;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  html,body{ height:100%; overscroll-behavior:none; }
+  body{
+    font-family:'Poppins', Arial, sans-serif; background:#0a0a0a;
+    display:flex; align-items:center; justify-content:center;
+    min-height:100vh; padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+    color:var(--text);
+  }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+
+  #app{ width:100%; max-width:480px; height:100vh; height:100dvh; background:#fff; display:flex; flex-direction:column; overflow:hidden; }
+
+  .statusbar{
+    background:var(--red-dark); color:#fff; display:flex; justify-content:space-between; align-items:center;
+    padding:calc(env(safe-area-inset-top) + 10px) 20px 8px; font-size:11px; letter-spacing:.03em;
+  }
+  .topbar{ background:var(--red); padding:14px 20px 20px; color:#fff; }
+  .topbar .eyebrow{ font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:#F6D9CB; }
+  .topbar h1{ font-size:22px; font-weight:700; margin-top:4px; }
+
+  main{ flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; background:#fff; }
+  .screen{ padding:18px 20px 28px; }
+
+  .hero-photo{ border-radius:14px; overflow:hidden; position:relative; aspect-ratio:16/10; box-shadow:0 8px 20px rgba(0,0,0,.15); }
+  .hero-photo img{ width:100%; height:100%; object-fit:cover; }
+  .hero-photo::after{ content:''; position:absolute; inset:0; background:linear-gradient(0deg, rgba(20,10,10,.7), transparent 55%); }
+  .hero-cap{ position:absolute; bottom:10px; left:14px; z-index:2; font-size:11px; color:#fff; }
+
+  .stat-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:16px; }
+  .stat{ background:var(--grey); border-radius:10px; text-align:center; padding:12px 4px; }
+  .stat .num{ font-size:18px; font-weight:700; color:var(--red); }
+  .stat .lbl{ font-size:9px; text-transform:uppercase; letter-spacing:.06em; color:#777; margin-top:2px; }
+
+  p.body-text{ font-size:14px; line-height:1.6; color:#444; margin-top:16px; }
+  .cta{ width:100%; margin-top:16px; padding:14px; border:none; border-radius:8px; background:var(--red); color:#fff; font-size:13px; text-transform:uppercase; letter-spacing:.04em; font-weight:600; }
+
+  .urgent{ margin-top:14px; padding:12px 14px; border-left:4px solid var(--red); background:#FBEDEE; font-size:12.5px; color:#5a2028; border-radius:4px; }
+  .urgent strong{ color:var(--red); }
+
+  .h3{ font-size:15px; color:var(--red); font-weight:600; margin-top:22px; }
+  .h3:first-of-type{ margin-top:4px; }
+
+  .update-card{ margin-top:12px; padding:14px 16px; border:1px solid var(--border); border-radius:8px; background:var(--grey); }
+  .update-card .date{ font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--red); font-weight:600; }
+  .update-card p{ margin-top:8px; font-size:12.5px; color:#444; }
+  .update-links{ margin-top:10px; display:flex; flex-direction:column; gap:6px; }
+  .update-links a{ font-size:11.5px; font-weight:600; color:var(--red); }
+
+  .mini-gallery{ display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin-top:12px; }
+  .mini-gallery img{ border-radius:6px; aspect-ratio:1/1; object-fit:cover; }
+
+  .spine{ position:relative; padding-left:24px; margin-top:6px; }
+  .spine::before{ content:''; position:absolute; left:4px; top:4px; bottom:14px; width:2px; background:linear-gradient(180deg, var(--gold), rgba(212,160,23,.15)); }
+  .leg{ position:relative; padding-bottom:18px; }
+  .leg:last-child{ padding-bottom:0; }
+  .leg::before{ content:''; position:absolute; left:-24px; top:3px; width:10px; height:10px; border-radius:50%; border:2px solid var(--gold); background:#fff; }
+  .leg.dest::before{ background:var(--gold); }
+  .leg-top{ display:flex; justify-content:space-between; align-items:baseline; }
+  .leg-day{ font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--red); font-weight:600; }
+  .leg-km{ font-size:10.5px; color:#888; }
+  .leg-route{ font-size:14.5px; font-weight:600; color:var(--text); margin-top:2px; }
+  .leg p{ font-size:12px; color:#666; margin-top:3px; }
+
+  .team-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:16px; }
+  .team-card{ text-align:center; }
+  .team-card img{ width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:50%; }
+  .team-card .tname{ margin-top:8px; font-size:12.5px; font-weight:600; color:var(--red); }
+  .team-card .trole{ font-size:10.5px; color:#777; margin-top:1px; }
+
+  .region{ display:flex; justify-content:space-between; align-items:center; background:var(--red); border-radius:10px; padding:14px 16px; margin-top:10px; }
+  .region .lbl{ font-size:10px; text-transform:uppercase; letter-spacing:.05em; color:#F6D9CB; }
+  .region .org{ font-size:15px; font-weight:600; color:#fff; margin-top:2px; }
+  .region .arrow{ color:#fff; }
+
+  .contact-list{ margin-top:14px; display:flex; flex-direction:column; gap:10px; }
+  .contact-card{ background:var(--grey); border-radius:8px; padding:12px 14px; }
+  .contact-card h4{ font-size:13px; color:var(--red); }
+  .contact-card div{ font-size:12px; color:#555; margin-top:4px; }
+
+  .more-list{ margin-top:16px; display:flex; flex-direction:column; gap:10px; }
+  .more-item{ display:flex; align-items:center; justify-content:space-between; padding:16px 18px; background:var(--grey); border-radius:10px; }
+  .more-item .label{ font-size:14.5px; font-weight:600; color:var(--text); }
+  .more-item .sub{ font-size:11.5px; color:#888; margin-top:2px; }
+  .more-item .arrow{ color:var(--red); font-size:16px; }
+
+  .subheader{ display:flex; align-items:center; gap:10px; padding:14px 20px; border-bottom:1px solid var(--border); }
+  .subheader .back{ font-size:18px; color:var(--red); }
+  .subheader .title{ font-size:15px; font-weight:600; color:var(--red); }
+
+  nav.tabs{ display:flex; background:#fff; border-top:1px solid var(--border); padding-bottom:env(safe-area-inset-bottom); }
+  nav.tabs button{ flex:1; background:none; border:none; padding:9px 2px 10px; display:flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer; }
+  nav.tabs .icon{ font-size:16px; color:#bbb; }
+  nav.tabs .label{ font-size:9px; text-transform:uppercase; letter-spacing:.04em; color:#bbb; }
+  nav.tabs button.active .icon, nav.tabs button.active .label{ color:var(--red); }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div class="statusbar"><span id="clock">9:41</span><span>TREK4CEYLON</span><span>●●●</span></div>
+  <main id="main"></main>
+  <nav class="tabs" id="tabs">
+    <button data-tab="home" class="active"><span class="icon">⌂</span><span class="label">Home</span></button>
+    <button data-tab="cause"><span class="icon">♥</span><span class="label">Cause</span></button>
+    <button data-tab="route"><span class="icon">◇</span><span class="label">Route</span></button>
+    <button data-tab="donate"><span class="icon">$</span><span class="label">Donate</span></button>
+    <button data-tab="more"><span class="icon">⋯</span><span class="label">More</span></button>
+  </nav>
+</div>
+
+<script>
+const legs = [
+  { day:"Day 1", route:"Colombo → Negombo", km:"50 km", note:"Reach Negombo by breakfast, then bus to Dambulla." },
+  { day:"Day 2", route:"Dambulla → Trincomalee", km:"114 km", note:"North-east to Trincomalee's coast, two nights." },
+  { day:"Day 3", route:"Trincomalee ↔ Polonnaruwa", km:"125 km", note:"Loop out to the ancient city and back." },
+  { day:"Day 4", route:"Trincomalee → Kilinochchi", km:"194 km", note:"Longest stretch, pushing north via Vavuniya." },
+  { day:"Day 5", route:"Kilinochchi → Puttur", km:"70 km", note:"Final ride day — arriving at St Luke's Hospital.", dest:true },
+  { day:"Day 6", route:"Puttur → Colombo", km:"By bus", note:"Return to Colombo to close out T4C2027." },
+];
+
+const regions = [
+  { label:"UK & World", org:"JustGiving", url:"https://www.justgiving.com/team/t4c2027?utm_medium=TE&utm_source=CL" },
+  { label:"Australia", org:"JustGiving AU", url:"https://www.justgiving.com/team/t4c2027-au?utm_medium=TE&utm_source=CL" },
+  { label:"Canada", org:"Hope4Child", url:"https://www.canadahelps.org/en/dn/8297?v2=true" },
+  { label:"USA", org:"Zeffy", url:"https://www.zeffy.com/en-US/peer-to-peer/riding-to-heal" },
+];
+
+const team = [
+  ["Trinushka Perera","Ride Chair 2026/27","https://www.trek4ceylon.com/images/Team/Trinushka3.jpg"],
+  ["Jega Periasamy","Treasurer","https://www.trek4ceylon.com/images/Team/jegap1.jpeg"],
+  ["Julian Brainerd","Canadian Co-ordinator","https://www.trek4ceylon.com/images/Team/julian1.jpeg"],
+  ["Senesh De Mel","South Asia Rep","https://www.trek4ceylon.com/images/Team/Senesh-De-Mel_cropped.jpg"],
+];
+
+const screens = {
+  home: () => `
+    <div class="topbar"><div class="eyebrow">T4C2027 · 2–7 March 2027</div><h1>Hope Builds Lives</h1></div>
+    <div class="screen">
+      <div class="hero-photo">
+        <img src="https://www.trek4ceylon.com/images/homepage/DSC_4383-Enhanced-NR_CROPPED.jpg" alt="Riders in Sri Lanka">
+        <div class="hero-cap">550+ km · Colombo → Jaffna</div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><div class="num">6</div><div class="lbl">Days</div></div>
+        <div class="stat"><div class="num">550+</div><div class="lbl">KM</div></div>
+        <div class="stat"><div class="num">60</div><div class="lbl">Riders</div></div>
+      </div>
+      <p class="body-text">Six days. Over 550 kilometres. Sixty riders crossing Sri Lanka to help rebuild St Luke's Methodist Hospital in Puttur, Jaffna.</p>
+      <button class="cta" onclick="go('cause')">See the cause</button>
+    </div>`,
+
+  cause: () => `
+    <div class="topbar"><div class="eyebrow">Our Primary Project</div><h1>St Luke's Hospital</h1></div>
+    <div class="screen">
+      <div class="hero-photo" style="aspect-ratio:4/3;">
+        <img src="https://www.trek4ceylon.com/images/StLukesHospital/StLukes_04.jpg" alt="St Luke's Methodist Hospital">
+      </div>
+      <div class="urgent"><strong>Urgent need:</strong> without funding, St Luke's is unable to provide adequate care and is on the brink of closure.</div>
+
+      <div class="h3">The History</div>
+      <p class="body-text" style="margin-top:8px;">Established in 1901, St Luke's once served its Jaffna community with inpatient, outpatient, maternity, and dental care — until the civil war and lack of funding left it barely functioning.</p>
+
+      <div class="h3">May 2026 Update</div>
+      <div class="update-card">
+        <div class="date">Restoration underway</div>
+        <p>Work began mid-2026 on the Outpatients Department and Emergency Treatment Unit — funded through the T4C2027 ride.</p>
+        <div class="update-links">
+          <a href="https://docs.google.com/document/d/1y4aeAhjTeeqvh2xsHMu6abqE4uG-4--Ij-StDwsPPDI/edit?usp=sharing" target="_blank" rel="noopener">Read the progress report →</a>
+          <a href="https://drive.google.com/file/d/16a57KpaP2K1z84Si6Zvcv7j6JHMab6UQ/view?usp=sharing" target="_blank" rel="noopener">View audited financials →</a>
+        </div>
+      </div>
+
+      <div class="h3">Before Restoration</div>
+      <div class="mini-gallery">
+        <img src="https://www.trek4ceylon.com/images/StLukesHospital/StLukes_01.jpg" alt="St Luke's">
+        <img src="https://www.trek4ceylon.com/images/StLukesHospital/StLukes_02.jpg" alt="St Luke's">
+        <img src="https://www.trek4ceylon.com/images/StLukesHospital/StLukes_03.jpg" alt="St Luke's">
+        <img src="https://www.trek4ceylon.com/images/StLukesHospital/StLukes_05.jpg" alt="St Luke's">
+      </div>
+      <button class="cta" onclick="go('donate')">Support St Luke's</button>
+    </div>`,
+
+  route: () => `
+    <div class="topbar"><div class="eyebrow">The Route</div><h1>Colombo to Jaffna</h1></div>
+    <div class="screen">
+      <div class="spine">
+        ${legs.map(l => `
+          <div class="leg ${l.dest ? 'dest' : ''}">
+            <div class="leg-top"><span class="leg-day">${l.day}</span><span class="leg-km">${l.km}</span></div>
+            <div class="leg-route">${l.route}</div>
+            <p>${l.note}</p>
+          </div>`).join('')}
+      </div>
+    </div>`,
+
+  donate: () => `
+    <div class="topbar"><div class="eyebrow">Give</div><h1>Support a Rider</h1></div>
+    <div class="screen">
+      <p class="body-text" style="margin-top:0;">Donations are routed to the appropriate registered charity partner by region.</p>
+      ${regions.map(r => `
+        <a class="region" href="${r.url}" target="_blank" rel="noopener">
+          <div><div class="lbl">${r.label}</div><div class="org">${r.org}</div></div>
+          <span class="arrow">→</span>
+        </a>`).join('')}
+    </div>`,
+
+  more: () => `
+    <div class="topbar"><div class="eyebrow">Explore</div><h1>More</h1></div>
+    <div class="screen">
+      <div class="more-list">
+        <div class="more-item" onclick="go('team')"><div><div class="label">T4C Team</div><div class="sub">Meet the people behind the ride</div></div><span class="arrow">→</span></div>
+        <div class="more-item" onclick="go('charity')"><div><div class="label">The Charity</div><div class="sub">Our story &amp; our projects</div></div><span class="arrow">→</span></div>
+        <div class="more-item" onclick="go('gallery')"><div><div class="label">Gallery</div><div class="sub">Highlights from T4C2026</div></div><span class="arrow">→</span></div>
+        <div class="more-item" onclick="go('contact')"><div><div class="label">Contact</div><div class="sub">Reach our global team</div></div><span class="arrow">→</span></div>
+      </div>
+    </div>`,
+
+  team: () => `
+    <div class="subheader"><span class="back" onclick="go('more')">←</span><span class="title">T4C Team</span></div>
+    <div class="screen">
+      <p class="body-text" style="margin-top:0;">Volunteers committed to making the T4C ride meaningful and rewarding.</p>
+      <div class="team-grid">
+        ${team.map(([name, role, img]) => `
+          <div class="team-card"><img src="${img}" alt="${name}"><div class="tname">${name}</div><div class="trole">${role}</div></div>`).join('')}
+      </div>
+    </div>`,
+
+  charity: () => `
+    <div class="subheader"><span class="back" onclick="go('more')">←</span><span class="title">The Charity</span></div>
+    <div class="screen">
+      <p class="body-text" style="margin-top:0;">Trek4Ceylon Ltd is a UK-registered charity raising funds through cycling and other events to support medical infrastructure and underprivileged communities in Sri Lanka.</p>
+      <div class="h3">Our Story</div>
+      <p class="body-text">Founded by a group of school friends from Sri Lanka, now spread across the diaspora, determined to support their troubled homeland with a ride from Colombo to Jaffna.</p>
+      <div class="h3">Our Projects</div>
+      <p class="body-text">Funds go toward renovating St Luke's Outpatient Department, Emergency Treatment Unit, three consultancy rooms, and lab/pharmacy services.</p>
+    </div>`,
+
+  gallery: () => `
+    <div class="subheader"><span class="back" onclick="go('more')">←</span><span class="title">Gallery</span></div>
+    <div class="screen">
+      <p class="body-text" style="margin-top:0;">Highlights from the T4C2026 ride.</p>
+      <div class="mini-gallery" style="grid-template-columns:repeat(3,1fr);">
+        <img src="https://www.trek4ceylon.com/images/annual-ride/Pre_001_IMG_2306.jpg" alt="T4C2026">
+        <img src="https://www.trek4ceylon.com/images/annual-ride/D1_002_IMG_2803.jpg" alt="T4C2026">
+        <img src="https://www.trek4ceylon.com/images/annual-ride/D2_005_IMG_3756.jpg" alt="T4C2026">
+        <img src="https://www.trek4ceylon.com/images/annual-ride/D3_005_IMG_4208.jpg" alt="T4C2026">
+        <img src="https://www.trek4ceylon.com/images/annual-ride/D4_005_IMG_4822.jpg" alt="T4C2026">
+        <img src="https://www.trek4ceylon.com/images/annual-ride/After_001_IMG_6769.jpg" alt="T4C2026">
+      </div>
+    </div>`,
+
+  contact: () => `
+    <div class="subheader"><span class="back" onclick="go('more')">←</span><span class="title">Contact</span></div>
+    <div class="screen">
+      <div class="contact-list">
+        <div class="contact-card"><h4>UK / HQ</h4><div>+44 (0) 7767 002 892</div><div>trek4ceylon@gmail.com</div></div>
+        <div class="contact-card"><h4>Australia</h4><div>+61 (0) 414 295 016</div></div>
+        <div class="contact-card"><h4>Canada</h4><div>+1 (613) 723 8735</div></div>
+        <div class="contact-card"><h4>USA</h4><div>+1 (917) 208 1263</div></div>
+      </div>
+    </div>`,
+};
+
+const mainTabs = ['home','cause','route','donate','more'];
+
+function go(screen){
+  document.getElementById('main').innerHTML = screens[screen]();
+  document.querySelectorAll('#tabs button').forEach(b =>
+    b.classList.toggle('active', b.dataset.tab === (mainTabs.includes(screen) ? screen : 'more'))
+  );
+}
+
+document.getElementById('tabs').addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (btn) go(btn.dataset.tab);
+});
+
+go('home');
+
+function tick(){
+  const d = new Date();
+  document.getElementById('clock').textContent = d.toLocaleTimeString([], { hour:'2-digit', minute:'2-digit', hour12:false });
+}
+tick(); setInterval(tick, 30000);
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('service-worker.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
