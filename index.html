@@ -106,6 +106,16 @@
   .more-item .sub{ font-size:11.5px; color:#888; margin-top:2px; }
   .more-item .arrow{ color:var(--red); font-size:16px; }
 
+  .partner-logo-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px; }
+  .logo-tile{
+    display:flex; align-items:center; justify-content:center; background:#fff;
+    border:1px solid var(--border); border-radius:6px; padding:8px; min-height:56px;
+  }
+  .logo-tile img{ max-width:100%; max-height:32px; width:auto; height:auto; object-fit:contain; }
+  .logo-tile.text-only{ font-size:9.5px; text-align:center; color:#555; font-weight:600; line-height:1.25; padding:6px; }
+  .partner-group-label{ font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:#999; margin-top:18px; }
+  .partner-group-label:first-of-type{ margin-top:2px; }
+
   .subheader{ display:flex; align-items:center; gap:10px; padding:14px 20px; border-bottom:1px solid var(--border); }
   .subheader .back{ font-size:18px; color:var(--red); }
   .subheader .title{ font-size:15px; font-weight:600; color:var(--red); }
@@ -185,6 +195,14 @@ const team = [
   ["Jega Periasamy","Treasurer","https://www.trek4ceylon.com/images/Team/jegap1.jpeg"],
   ["Julian Brainerd","Canadian Co-ordinator","https://www.trek4ceylon.com/images/Team/julian1.jpeg"],
   ["Senesh De Mel","South Asia Rep","https://www.trek4ceylon.com/images/Team/Senesh-De-Mel_cropped.jpg"],
+  ["Nilani Ravichandran","U.S.A. Representative","https://www.trek4ceylon.com/images/Team/Nilani_cropped.jpg"],
+  ["Nolasco Selemani Gwaje","Africa Representative","https://www.trek4ceylon.com/images/Team/Selemani_cropped.jpg"],
+  ["Pradeep Gnanasekaram","Ride Captain","https://www.trek4ceylon.com/images/Team/PradeepG.jpg"],
+  ["Sujeevan Sriskantha","Ride Captain","https://www.trek4ceylon.com/images/Team/Sujeevan1.jpg"],
+  ["David Rasiah","Advisor","https://www.trek4ceylon.com/images/Team/DavRas_cropped.jpg"],
+  ["Scott McGrory","Brand Ambassador","https://www.trek4ceylon.com/images/Team/ScottMcGrory.jpg"],
+  ["Pia De Girolamo","Brand Ambassador","https://www.trek4ceylon.com/images/Team/pia1.jpg"],
+  ["Dan Norton","Brand Ambassador","https://www.trek4ceylon.com/images/Team/dan1.jpg"],
 ];
 
 const screens = {
@@ -269,6 +287,7 @@ const screens = {
         <div class="more-item" onclick="go('charity')"><div><div class="label">The Charity</div><div class="sub">Our story &amp; our projects</div></div><span class="arrow">→</span></div>
         <div class="more-item" onclick="go('gallery')"><div><div class="label">Gallery</div><div class="sub">Highlights from T4C2026</div></div><span class="arrow">→</span></div>
         <div class="more-item" onclick="go('contact')"><div><div class="label">Contact</div><div class="sub">Reach our global team</div></div><span class="arrow">→</span></div>
+        <div class="more-item" onclick="go('partners')"><div><div class="label">Partners &amp; Sponsors</div><div class="sub">With thanks to</div></div><span class="arrow">→</span></div>
       </div>
     </div>`,
 
@@ -415,6 +434,46 @@ const screens = {
         <div class="contact-card"><h4>Australia</h4><div>+61 (0) 414 295 016</div></div>
         <div class="contact-card"><h4>Canada</h4><div>+1 (613) 723 8735</div></div>
         <div class="contact-card"><h4>USA</h4><div>+1 (917) 208 1263</div></div>
+      </div>
+    </div>`,
+
+  partners: () => `
+    <div class="subheader"><span class="back" onclick="go('more')">←</span><span class="title">Partners &amp; Sponsors</span></div>
+    <div class="screen">
+      <p class="body-text" style="margin-top:0;">With thanks to those who make T4C2027 possible.</p>
+
+      <div class="partner-group-label">Principal Partners</div>
+      <div class="partner-logo-grid">
+        <a href="https://srilanka.travel/" target="_blank" rel="noopener" class="logo-tile text-only">Sri Lanka Tourism Board</a>
+        <a href="https://asirihealth.com/asiri-group/our-locations/asiri-hospital-kandy" target="_blank" rel="noopener" class="logo-tile"><img src="https://www.trek4ceylon.com/images/Partners/Asiri-Hospital-logo(1).png" alt="Asiri Hospital"></a>
+        <a href="https://web.hottourism.lk/" target="_blank" rel="noopener" class="logo-tile"><img src="https://www.trek4ceylon.com/images/Partners/hot.png" alt="Hot Tourism"></a>
+        <a href="https://emotionise.ai/" target="_blank" rel="noopener" class="logo-tile"><img src="https://www.trek4ceylon.com/images/Partners/emotionise-2048x1024.webp" alt="emotionise AI"></a>
+        <a href="https://lumala.lk/" target="_blank" rel="noopener" class="logo-tile text-only">Lumala Bikes</a>
+        <a href="https://www.palladianglobal.com/" target="_blank" rel="noopener" class="logo-tile"><img src="https://www.trek4ceylon.com/images/Partners/palladian-cropped.png" alt="Palladian Global"></a>
+        <a href="https://www.derana.lk/" target="_blank" rel="noopener" class="logo-tile text-only">TV Derana</a>
+        <a href="https://www.cinnamonhotels.com/cinnamon-grand-colombo" target="_blank" rel="noopener" class="logo-tile text-only">Cinnamon Grand</a>
+        <a href="https://flemmingscare.com/" target="_blank" rel="noopener" class="logo-tile text-only">Flemmings Energy</a>
+        <a href="https://spaceylon.co.uk/" target="_blank" rel="noopener" class="logo-tile text-only">Spa Ceylon</a>
+        <span class="logo-tile"><img src="https://www.trek4ceylon.com/images/Partners/CoolLifeWater_transparentBG_centred.png" alt="Cool Life Water"></span>
+        <a href="https://santic.com/" target="_blank" rel="noopener" class="logo-tile text-only">Santic Cycling</a>
+        <a href="https://www.allianz.com/en.html" target="_blank" rel="noopener" class="logo-tile text-only">Allianz</a>
+      </div>
+
+      <div class="partner-group-label">Official Sponsors</div>
+      <div class="partner-logo-grid">
+        <a href="https://www.ekinops.com/" target="_blank" rel="noopener" class="logo-tile text-only">Ekinops</a>
+        <a href="https://www.eposaudio.com/en/gb" target="_blank" rel="noopener" class="logo-tile text-only">EPOS</a>
+        <a href="https://www.vidullanka.com/" target="_blank" rel="noopener" class="logo-tile"><img src="https://www.trek4ceylon.com/images/Sponsors/vidul-logo.png" alt="Vidullanka"></a>
+        <a href="https://www.dinapalagroup.lk" target="_blank" rel="noopener" class="logo-tile"><img src="https://www.trek4ceylon.com/images/Sponsors/dina.jpg" alt="Dinapala Group"></a>
+        <a href="http://www.wijeyanewspapers.lk/" target="_blank" rel="noopener" class="logo-tile"><img src="https://www.trek4ceylon.com/images/Sponsors/logo61.png" alt="Wijeya Newspapers"></a>
+        <a href="https://www.hameedia.com/" target="_blank" rel="noopener" class="logo-tile"><img src="https://www.trek4ceylon.com/images/Sponsors/hameedia.png" alt="Hameedia"></a>
+        <a href="https://tradefirst.lk/" target="_blank" rel="noopener" class="logo-tile"><img src="https://www.trek4ceylon.com/images/Sponsors/tradefirst_srilanka_web_logo.png" alt="Tradefirst"></a>
+        <span class="logo-tile"><img src="https://www.trek4ceylon.com/images/Sponsors/homelands-orange-logo.png" alt="Home Lands"></span>
+        <a href="https://www.micropcsystems.com/" target="_blank" rel="noopener" class="logo-tile"><img src="https://www.trek4ceylon.com/images/Sponsors/microPC-noBackground.png" alt="Micro PC Systems"></a>
+        <a href="https://www.instagram.com/the_wedding_boutique_lk/" target="_blank" rel="noopener" class="logo-tile"><img src="https://www.trek4ceylon.com/images/Sponsors/FlowerBoutique.jpg" alt="Flower Boutique"></a>
+        <a href="https://www.jetwinghotels.com/" target="_blank" rel="noopener" class="logo-tile"><img src="https://www.trek4ceylon.com/images/Sponsors/jetwing.png" alt="Jetwing Hotels"></a>
+        <a href="https://ahmadtea.lk/" target="_blank" rel="noopener" class="logo-tile"><img src="https://www.trek4ceylon.com/images/Sponsors/ahmad-tea-logo-png-transparent-logo.png" alt="Ahmad Tea"></a>
+        <span class="logo-tile"><img src="https://www.trek4ceylon.com/images/Sponsors/CSL-Group-logo-transparent_cropped.png" alt="CSL Group"></span>
       </div>
     </div>`,
 };
